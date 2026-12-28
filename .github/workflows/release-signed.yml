@@ -261,7 +261,7 @@ jobs:
         # rust-toolchain.toml pins 1.90. See the next step.
         # Pinned to a master commit with `toolchain:` given: the action's per-toolchain
         # branches (`stable`, ...) are regenerated, so a commit pinned there can vanish.
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: stable
 
@@ -299,7 +299,7 @@ jobs:
           key: release-signed-${{ matrix.platform.name }}
 
       - name: Install pnpm
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
       - name: Install Node
         uses: actions/setup-node@v7
@@ -358,7 +358,7 @@ jobs:
       # ── Build only. No tagName, no releaseId: see the header. ────
       - name: Build bundles via tauri-action
         id: build
-        uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1.0.0
+        uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb # v1.0.1
         env:
           # macOS signs and notarizes inside this step when these are
           # present; tauri-action shells out to notarytool itself.
